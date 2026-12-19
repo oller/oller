@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-label="David Ollerhead - tactile D and O mark">
+  <defs>
+    <!-- Page surface gradient matching site.css dark mode (Tokyo Night) -->
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24283b" />
+      <stop offset="100%" stop-color="#1e2030" />
+    </linearGradient>
+
+    <!-- Button surface gradient matching home.css dark mode -->
+    <linearGradient id="btn-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#292d44" />
+      <stop offset="100%" stop-color="#242840" />
+    </linearGradient>
+
+    <!-- Faint slate-blue halo behind each button -->
+    <filter id="halo-dark" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="dilated" />
+      <feGaussianBlur in="dilated" stdDeviation="9" result="blurred" />
+      <feFlood flood-color="#485a8c" flood-opacity="0.16" result="color" />
+      <feComposite in="color" in2="blurred" operator="in" />
+    </filter>
+
+    <!-- Raised D: Tokyo Night shadow stack from home.css (rest state) -->
+    <filter id="d-rest-dark" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <!-- Outer drop shadow: 0 14px 22px -4px rgba(3, 4, 10, 0.7) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="2" result="dropErode" />
+      <feGaussianBlur in="dropErode" stdDeviation="11" result="dropBlur" />
+      <feOffset in="dropBlur" dx="0" dy="14" result="dropOff" />
+      <feFlood flood-color="#03040a" flood-opacity="0.68" result="dropCol" />
+      <feComposite in="dropCol" in2="dropOff" operator="in" result="outerDark" />
+
+      <!-- Outer top slate-blue glow: 0 -8px 12px -2px rgba(95, 120, 190, 0.13) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6.5" result="upBlur" />
+      <feOffset in="upBlur" dx="0" dy="-8" result="upOff" />
+      <feFlood flood-color="#5f78be" flood-opacity="0.16" result="upCol" />
+      <feComposite in="upCol" in2="upOff" operator="in" result="outerLight" />
+
+      <!-- Inset bottom dark: inset 0 -3px 4px -1px rgba(3, 4, 10, 0.4) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="inBotBlur" />
+      <feOffset in="inBotBlur" dx="0" dy="-3" result="inBotOff" />
+      <feComposite in="SourceAlpha" in2="inBotOff" operator="out" result="inBotMask" />
+      <feFlood flood-color="#03040a" flood-opacity="0.42" result="inBotCol" />
+      <feComposite in="inBotCol" in2="inBotMask" operator="in" result="insetDark" />
+
+      <!-- Inset top bevel highlight: inset 0 1px 1.5px 0 rgba(105, 130, 200, 0.16) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="inTopBlur" />
+      <feOffset in="inTopBlur" dx="0" dy="1.5" result="inTopOff" />
+      <feComposite in="SourceAlpha" in2="inTopOff" operator="out" result="inTopMask" />
+      <feFlood flood-color="#6982c8" flood-opacity="0.24" result="inTopCol" />
+      <feComposite in="inTopCol" in2="inTopMask" operator="in" result="insetTopBevel" />
+
+      <!-- Inset inner rim: inset 0 0 2px 1px rgba(100, 125, 195, 0.08) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="0.8" result="rimErode" />
+      <feGaussianBlur in="rimErode" stdDeviation="1.6" result="rimBlur" />
+      <feComposite in="SourceAlpha" in2="rimBlur" operator="out" result="rimMask" />
+      <feFlood flood-color="#647dc3" flood-opacity="0.12" result="rimCol" />
+      <feComposite in="rimCol" in2="rimMask" operator="in" result="insetRim" />
+
+      <feMerge>
+        <feMergeNode in="outerDark" />
+        <feMergeNode in="outerLight" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="insetDark" />
+        <feMergeNode in="insetTopBevel" />
+        <feMergeNode in="insetRim" />
+      </feMerge>
+    </filter>
+
+    <!-- Pressed O: Tokyo Night concave shadow stack from home.css (checked state) -->
+    <filter id="o-checked-dark" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <!-- Outer drop shadow: 0 12px 20px -4px rgba(3, 4, 10, 0.6) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="2" result="dropErode" />
+      <feGaussianBlur in="dropErode" stdDeviation="10" result="dropBlur" />
+      <feOffset in="dropBlur" dx="0" dy="12" result="dropOff" />
+      <feFlood flood-color="#03040a" flood-opacity="0.58" result="dropCol" />
+      <feComposite in="dropCol" in2="dropOff" operator="in" result="outerDark" />
+
+      <!-- Outer top glow: 0 -8px 12px -2px rgba(95, 120, 190, 0.11) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6.5" result="upBlur" />
+      <feOffset in="upBlur" dx="0" dy="-8" result="upOff" />
+      <feFlood flood-color="#5f78be" flood-opacity="0.13" result="upCol" />
+      <feComposite in="upCol" in2="upOff" operator="in" result="outerLight" />
+
+      <!-- Deep inset cavity shadow: inset 0 10px 22px 0 rgba(3, 4, 10, 0.75) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10.5" result="cavBlur" />
+      <feOffset in="cavBlur" dx="0" dy="11" result="cavOff" />
+      <feComposite in="SourceAlpha" in2="cavOff" operator="out" result="cavMask" />
+      <feFlood flood-color="#03040a" flood-opacity="0.78" result="cavCol" />
+      <feComposite in="cavCol" in2="cavMask" operator="in" result="insetCavity" />
+
+      <!-- Tighter upper-edge cavity shadow: inset 0 3px 6px 0 rgba(3, 4, 10, 0.4) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="cavTightBlur" />
+      <feOffset in="cavTightBlur" dx="0" dy="3.5" result="cavTightOff" />
+      <feComposite in="SourceAlpha" in2="cavTightOff" operator="out" result="cavTightMask" />
+      <feFlood flood-color="#03040a" flood-opacity="0.45" result="cavTightCol" />
+      <feComposite in="cavTightCol" in2="cavTightMask" operator="in" result="insetCavityTight" />
+
+      <!-- Inset bottom catch-light: inset 0 -8px 22px 0 rgba(100, 125, 195, 0.3) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="catchBlur" />
+      <feOffset in="catchBlur" dx="0" dy="-9" result="catchOff" />
+      <feComposite in="SourceAlpha" in2="catchOff" operator="out" result="catchMask" />
+      <feFlood flood-color="#647dc3" flood-opacity="0.34" result="catchCol" />
+      <feComposite in="catchCol" in2="catchMask" operator="in" result="insetCatch" />
+
+      <!-- Inset inner rim: inset 0 0 5px 1px rgba(120, 145, 210, 0.26) -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="rimErode" />
+      <feGaussianBlur in="rimErode" stdDeviation="2.5" result="rimBlur" />
+      <feComposite in="SourceAlpha" in2="rimBlur" operator="out" result="rimMask" />
+      <feFlood flood-color="#7891d2" flood-opacity="0.28" result="rimCol" />
+      <feComposite in="rimCol" in2="rimMask" operator="in" result="insetRim" />
+
+      <feMerge>
+        <feMergeNode in="outerDark" />
+        <feMergeNode in="outerLight" />
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="insetCavity" />
+        <feMergeNode in="insetCavityTight" />
+        <feMergeNode in="insetCatch" />
+        <feMergeNode in="insetRim" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Banner surface -->
+  <rect x="0.5" y="0.5" width="879" height="199" rx="16" fill="url(#bg-dark)" stroke="rgba(137, 148, 194, 0.18)" stroke-width="1" />
+
+  <!-- Subtle halos -->
+  <path d="M 335 50 H 380 A 45 50 0 0 1 380 150 H 335 Z" fill="#485a8c" filter="url(#halo-dark)" />
+  <circle cx="495" cy="100" r="50" fill="#485a8c" filter="url(#halo-dark)" />
+
+  <!-- Tactile D (raised) -->
+  <path d="M 335 50 H 380 A 45 50 0 0 1 380 150 H 335 Z" fill="url(#btn-dark)" filter="url(#d-rest-dark)" />
+
+  <!-- Tactile O (pressed) -->
+  <circle cx="495" cy="100" r="50" fill="url(#btn-dark)" filter="url(#o-checked-dark)" />
+</svg>
