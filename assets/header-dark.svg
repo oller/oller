@@ -1,118 +1,115 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180" role="img" aria-label="David Ollerhead - tactile D and O mark">
   <defs>
-    <!-- Raised surface tuned for GitHub Dark (#0d1117) -->
-    <linearGradient id="btn-d-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#151b24" />
-      <stop offset="100%" stop-color="#0f141c" />
+    <!-- Translucent top-to-bottom sheen so raised D inherits any GitHub dark theme (#0d1117, #212830, etc.) -->
+    <linearGradient id="sheen-d-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.012" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
 
-    <!-- Recessed surface for pressed O on GitHub Dark (#0d1117) -->
-    <linearGradient id="btn-o-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0b0f15" />
-      <stop offset="100%" stop-color="#131922" />
+    <!-- Very subtle recessed tint for pressed O -->
+    <linearGradient id="sheen-o-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </linearGradient>
 
-    <!-- Faint slate-blue halo behind each button -->
-    <filter id="halo-dark" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="dilated" />
-      <feGaussianBlur in="dilated" stdDeviation="9" result="blurred" />
-      <feFlood flood-color="#4c6496" flood-opacity="0.14" result="color" />
-      <feComposite in="color" in2="blurred" operator="in" />
-    </filter>
-
-    <!-- Raised D filter tuned for GitHub Dark (#0d1117) -->
+    <!-- Raised D: lighting-only filter (transparent interior, shadows clipped outside, bevels clipped inside) -->
     <filter id="d-rest-dark" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
-      <!-- Outer drop shadow -->
+      <!-- Outer drop shadow strictly outside the shape -->
       <feMorphology in="SourceAlpha" operator="erode" radius="2" result="dropErode" />
       <feGaussianBlur in="dropErode" stdDeviation="11" result="dropBlur" />
-      <feOffset in="dropBlur" dx="0" dy="13" result="dropOff" />
-      <feFlood flood-color="#000000" flood-opacity="0.88" result="dropCol" />
-      <feComposite in="dropCol" in2="dropOff" operator="in" result="outerDark" />
+      <feOffset in="dropBlur" dx="0" dy="14" result="dropOff" />
+      <feFlood flood-color="#000000" flood-opacity="0.65" result="dropCol" />
+      <feComposite in="dropCol" in2="dropOff" operator="in" result="outerDarkRaw" />
+      <feComposite in="outerDarkRaw" in2="SourceAlpha" operator="out" result="outerDark" />
 
-      <!-- Outer top muted slate-blue glow -->
-      <feGaussianBlur in="SourceAlpha" stdDeviation="6.5" result="upBlur" />
-      <feOffset in="upBlur" dx="0" dy="-7" result="upOff" />
-      <feFlood flood-color="#6e8cc8" flood-opacity="0.16" result="upCol" />
-      <feComposite in="upCol" in2="upOff" operator="in" result="outerLight" />
+      <!-- Outer top soft highlight strictly outside the shape -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="upErode" />
+      <feGaussianBlur in="upErode" stdDeviation="7" result="upBlur" />
+      <feOffset in="upBlur" dx="0" dy="-8" result="upOff" />
+      <feFlood flood-color="#c9d1d9" flood-opacity="0.11" result="upCol" />
+      <feComposite in="upCol" in2="upOff" operator="in" result="outerLightRaw" />
+      <feComposite in="outerLightRaw" in2="SourceAlpha" operator="out" result="outerLight" />
 
-      <!-- Inset bottom dark edge -->
-      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="inBotBlur" />
-      <feOffset in="inBotBlur" dx="0" dy="-3" result="inBotOff" />
+      <!-- Inset bottom dark bevel -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="inBotBlur" />
+      <feOffset in="inBotBlur" dx="0" dy="-3.5" result="inBotOff" />
       <feComposite in="SourceAlpha" in2="inBotOff" operator="out" result="inBotMask" />
-      <feFlood flood-color="#000000" flood-opacity="0.6" result="inBotCol" />
+      <feFlood flood-color="#000000" flood-opacity="0.48" result="inBotCol" />
       <feComposite in="inBotCol" in2="inBotMask" operator="in" result="insetDark" />
 
-      <!-- Inset top bevel highlight -->
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="inTopBlur" />
-      <feOffset in="inTopBlur" dx="0" dy="1.5" result="inTopOff" />
+      <!-- Inset top crisp light bevel -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="inTopBlur" />
+      <feOffset in="inTopBlur" dx="0" dy="2" result="inTopOff" />
       <feComposite in="SourceAlpha" in2="inTopOff" operator="out" result="inTopMask" />
-      <feFlood flood-color="#8ba7e0" flood-opacity="0.24" result="inTopCol" />
+      <feFlood flood-color="#e6edf3" flood-opacity="0.16" result="inTopCol" />
       <feComposite in="inTopCol" in2="inTopMask" operator="in" result="insetTopBevel" />
 
       <!-- Subtle inner rim -->
       <feMorphology in="SourceAlpha" operator="erode" radius="0.8" result="rimErode" />
-      <feGaussianBlur in="rimErode" stdDeviation="1.6" result="rimBlur" />
+      <feGaussianBlur in="rimErode" stdDeviation="1.5" result="rimBlur" />
       <feComposite in="SourceAlpha" in2="rimBlur" operator="out" result="rimMask" />
-      <feFlood flood-color="#7894cc" flood-opacity="0.12" result="rimCol" />
+      <feFlood flood-color="#c9d1d9" flood-opacity="0.07" result="rimCol" />
       <feComposite in="rimCol" in2="rimMask" operator="in" result="insetRim" />
 
       <feMerge>
         <feMergeNode in="outerDark" />
         <feMergeNode in="outerLight" />
-        <feMergeNode in="SourceGraphic" />
         <feMergeNode in="insetDark" />
         <feMergeNode in="insetTopBevel" />
         <feMergeNode in="insetRim" />
       </feMerge>
     </filter>
 
-    <!-- Pressed O filter tuned for GitHub Dark (#0d1117) -->
+    <!-- Pressed O: lighting-only concave filter -->
     <filter id="o-checked-dark" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
-      <!-- Outer drop shadow -->
+      <!-- Outer drop shadow strictly outside the shape -->
       <feMorphology in="SourceAlpha" operator="erode" radius="2" result="dropErode" />
       <feGaussianBlur in="dropErode" stdDeviation="10" result="dropBlur" />
-      <feOffset in="dropBlur" dx="0" dy="11" result="dropOff" />
-      <feFlood flood-color="#000000" flood-opacity="0.8" result="dropCol" />
-      <feComposite in="dropCol" in2="dropOff" operator="in" result="outerDark" />
+      <feOffset in="dropBlur" dx="0" dy="12" result="dropOff" />
+      <feFlood flood-color="#000000" flood-opacity="0.55" result="dropCol" />
+      <feComposite in="dropCol" in2="dropOff" operator="in" result="outerDarkRaw" />
+      <feComposite in="outerDarkRaw" in2="SourceAlpha" operator="out" result="outerDark" />
 
-      <!-- Outer top glow -->
-      <feGaussianBlur in="SourceAlpha" stdDeviation="6.5" result="upBlur" />
-      <feOffset in="upBlur" dx="0" dy="-7" result="upOff" />
-      <feFlood flood-color="#6e8cc8" flood-opacity="0.13" result="upCol" />
-      <feComposite in="upCol" in2="upOff" operator="in" result="outerLight" />
+      <!-- Outer top soft highlight strictly outside the shape -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="upErode" />
+      <feGaussianBlur in="upErode" stdDeviation="7" result="upBlur" />
+      <feOffset in="upBlur" dx="0" dy="-8" result="upOff" />
+      <feFlood flood-color="#c9d1d9" flood-opacity="0.09" result="upCol" />
+      <feComposite in="upCol" in2="upOff" operator="in" result="outerLightRaw" />
+      <feComposite in="outerLightRaw" in2="SourceAlpha" operator="out" result="outerLight" />
 
       <!-- Deep inset top cavity shadow -->
       <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="cavBlur" />
       <feOffset in="cavBlur" dx="0" dy="10" result="cavOff" />
       <feComposite in="SourceAlpha" in2="cavOff" operator="out" result="cavMask" />
-      <feFlood flood-color="#000000" flood-opacity="0.92" result="cavCol" />
+      <feFlood flood-color="#000000" flood-opacity="0.68" result="cavCol" />
       <feComposite in="cavCol" in2="cavMask" operator="in" result="insetCavity" />
 
-      <!-- Tighter upper-edge cavity shadow -->
+      <!-- Tighter upper-lip inner shadow -->
       <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="cavTightBlur" />
       <feOffset in="cavTightBlur" dx="0" dy="3.5" result="cavTightOff" />
       <feComposite in="SourceAlpha" in2="cavTightOff" operator="out" result="cavTightMask" />
-      <feFlood flood-color="#000000" flood-opacity="0.65" result="cavTightCol" />
+      <feFlood flood-color="#000000" flood-opacity="0.42" result="cavTightCol" />
       <feComposite in="cavTightCol" in2="cavTightMask" operator="in" result="insetCavityTight" />
 
-      <!-- Bottom slate-blue catch-light inside cavity -->
+      <!-- Bottom catch-light inside cavity -->
       <feGaussianBlur in="SourceAlpha" stdDeviation="9.5" result="catchBlur" />
       <feOffset in="catchBlur" dx="0" dy="-8.5" result="catchOff" />
       <feComposite in="SourceAlpha" in2="catchOff" operator="out" result="catchMask" />
-      <feFlood flood-color="#7896d4" flood-opacity="0.34" result="catchCol" />
+      <feFlood flood-color="#c9d1d9" flood-opacity="0.18" result="catchCol" />
       <feComposite in="catchCol" in2="catchMask" operator="in" result="insetCatch" />
 
-      <!-- Inner rim -->
+      <!-- Crisp inner rim -->
       <feMorphology in="SourceAlpha" operator="erode" radius="1" result="rimErode" />
-      <feGaussianBlur in="rimErode" stdDeviation="2.4" result="rimBlur" />
+      <feGaussianBlur in="rimErode" stdDeviation="2.2" result="rimBlur" />
       <feComposite in="SourceAlpha" in2="rimBlur" operator="out" result="rimMask" />
-      <feFlood flood-color="#8ba7e0" flood-opacity="0.26" result="rimCol" />
+      <feFlood flood-color="#e6edf3" flood-opacity="0.14" result="rimCol" />
       <feComposite in="rimCol" in2="rimMask" operator="in" result="insetRim" />
 
       <feMerge>
         <feMergeNode in="outerDark" />
         <feMergeNode in="outerLight" />
-        <feMergeNode in="SourceGraphic" />
         <feMergeNode in="insetCavity" />
         <feMergeNode in="insetCavityTight" />
         <feMergeNode in="insetCatch" />
@@ -121,13 +118,11 @@
     </filter>
   </defs>
 
-  <!-- Subtle halos -->
-  <path d="M 335 40 H 380 A 45 50 0 0 1 380 140 H 335 Z" fill="#4c6496" filter="url(#halo-dark)" />
-  <circle cx="495" cy="90" r="50" fill="#4c6496" filter="url(#halo-dark)" />
+  <!-- Tactile D (raised, inherits exact GitHub dark background) -->
+  <path d="M 335 40 H 380 A 45 50 0 0 1 380 140 H 335 Z" fill="#000000" filter="url(#d-rest-dark)" />
+  <path d="M 335 40 H 380 A 45 50 0 0 1 380 140 H 335 Z" fill="url(#sheen-d-dark)" />
 
-  <!-- Tactile D (raised) -->
-  <path d="M 335 40 H 380 A 45 50 0 0 1 380 140 H 335 Z" fill="url(#btn-d-dark)" filter="url(#d-rest-dark)" />
-
-  <!-- Tactile O (pressed) -->
-  <circle cx="495" cy="90" r="50" fill="url(#btn-o-dark)" filter="url(#o-checked-dark)" />
+  <!-- Tactile O (pressed, inherits exact GitHub dark background) -->
+  <circle cx="495" cy="90" r="50" fill="#000000" filter="url(#o-checked-dark)" />
+  <circle cx="495" cy="90" r="50" fill="url(#sheen-o-dark)" />
 </svg>
