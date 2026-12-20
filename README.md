@@ -44,8 +44,8 @@
 <!-- PROJECTS:START -->
 | Project | Description | Links |
 | :--- | :--- | :--- |
-| **VimGym** | Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain. | [Try VimGym](https://vim-gym.netlify.app/) · [GitHub](https://github.com/oller/vimgym) |
-| **vimsplain** | TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering VimGym's motion log. | [npm](https://www.npmjs.com/package/vimsplain) · [GitHub](https://github.com/oller/vimgym/tree/main/packages/vimsplain) |
+| **vimgym** | Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain. | [Try vimgym](https://vim-gym.netlify.app/) · [GitHub](https://github.com/oller/vimgym) |
+| **vimsplain** | TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering vimgym's motion log. | [npm](https://www.npmjs.com/package/vimsplain) · [GitHub](https://github.com/oller/vimgym/tree/main/packages/vimsplain) |
 | **slidev-theme-tokyo-night-storm** | A dark-only Slidev presentation theme inspired by Tokyo Night Storm. | [npm](https://www.npmjs.com/package/slidev-theme-tokyo-night-storm) · [GitHub](https://github.com/oller/slidev-theme-tokyo-night-storm) |
 | **slidev-theme-nord** | A Nord-inspired Slidev presentation theme supporting both dark and light colour schemes. | [npm](https://www.npmjs.com/package/slidev-theme-nord) · [GitHub](https://github.com/oller/slidev-theme-nord) |
 <!-- PROJECTS:END -->
